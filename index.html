@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Album — Moments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#cde6ff;
+  --bg2:#e0f0ff;
+  --card:rgba(255,255,255,0.95);
+  --accent:#7fbfff;
+  --accent-2:#4090ff;
+  --muted:#5a5a66;
+  --text:#1f1f28;
+  --tape:#dcdcdc;
+  --frame:#b3d1ff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family: 'Poppins', sans-serif;
+  color:var(--text);
+  background: radial-gradient(1200px 600px at 10% 10%, var(--bg1), transparent 10%),
+              radial-gradient(1000px 500px at 90% 90%, var(--bg2), transparent 15%),
+              linear-gradient(180deg,#cde6ff 0%, #e0f0ff 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+.album{
+  width:100%;
+  max-width:1000px;
+  display:grid;
+  grid-template-columns:420px 1fr;
+  gap:28px;
+  align-items:start;
+}
+
+/* LEFT PHOTOS: scrapbook style */
+.photo-card{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  position: relative;
+  padding:10px;
+  background: linear-gradient(135deg,#a0cfff,#d0ebff);
+  border-radius:25px;
+}
+.photo-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:2px;
+  border-left:2px dashed var(--accent);
+  z-index:0;
+}
+
+.photo-figure{
+  border-radius:20px;
+  overflow:hidden;
+  position: relative;
+  background:var(--tape);
+  box-shadow:0 8px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  z-index:1;
+  border:5px solid var(--frame);
+}
+.photo-figure img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+  border-radius:10px;
+}
+
+/* Scrapbook rotation & tape style */
+.photo-figure:nth-child(1){ transform: rotate(-2deg); }  
+.photo-figure:nth-child(2){ transform: rotate(2deg); margin-left: 20px; }  
+.photo-figure:nth-child(3){ transform: rotate(-1deg); margin-top: 15px; }  
+.photo-figure:nth-child(4){ transform: rotate(1deg); margin-left: 25px; }
+.photo-figure:nth-child(5){ transform: rotate(-2deg); margin-top: 15px; }  
+.photo-figure:nth-child(6){ transform: rotate(2deg); margin-left: 20px; }
+
+/* Tape effect */
+.photo-figure::before{
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:20px;
+  width:60px;
+  height:15px;
+  background:rgba(255,255,255,0.6);
+  transform:rotate(-5deg);
+  border-radius:3px;
+}
+.photo-figure::after{
+  content:"";
+  position:absolute;
+  top:-10px;
+  right:20px;
+  width:60px;
+  height:15px;
+  background:rgba(255,255,255,0.6);
+  transform:rotate(5deg);
+  border-radius:3px;
+}
+
+/* Doodles */
+.doodle{
+  position:absolute;
+  font-size:24px;
+  opacity:0.25;
+  z-index:2;
+}
+.doodle.heart1{ top:10px; left:10px; color:#4a90e2;}  
+.doodle.star1{ top:40px; right:15px; color:#6b8dd6;}  
+.doodle.arrow1{ bottom:30px; left:20px; color:#4070d0;}  
+
+/* RIGHT: messages */
+.notes{
+  background:var(--card);
+  border-radius:20px;
+  padding:22px;
+  box-shadow: 0 8px 24px rgba(30,30,40,0.06);
+  border:1px solid rgba(200,200,210,0.35);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  position:relative;
+}
+.message-item{
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-end;
+  gap:12px;
+  position:relative;
+}
+.message-item .bubble{
+  background: linear-gradient(90deg,var(--accent), var(--accent-2));
+  color:#1f1f28;
+  border-radius:14px;
+  max-width:70%;
+  padding:10px 14px;
+  box-shadow:0 6px 14px rgba(30,30,40,0.05);
+  line-height:1.4;
+  font-size:14px;
+}
+.message-item img.avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:2px solid var(--accent-2);
+  object-fit:cover;
+}
+
+@media(max-width:880px){
+  .album{grid-template-columns:1fr;}
+  .photo-figure img{height:150px;}
+}
+</style>
+</head>
+<body>
+<main class="album">
+
+  <!-- LEFT: scrapbook-style photos -->
+  <section class="photo-card">
+    <figure class="photo-figure"><img src="photo_me1.jpg" alt="Me 1"></figure>
+    <figure class="photo-figure"><img src="photo_him1.jpg" alt="Him 1"></figure>
+    <figure class="photo-figure"><img src="photo_me2.jpg" alt="Me 2"></figure>
+    <figure class="photo-figure"><img src="photo_him2.jpg" alt="Him 2"></figure>
+    <figure class="photo-figure"><img src="photo_me3.jpg" alt="Me 3"></figure>
+    <figure class="photo-figure"><img src="photo_him3.jpg" alt="Him 3"></figure>
+  
+    <div class="doodle heart1">❤️</div>
+    <div class="doodle star1">★</div>
+    <div class="doodle arrow1">➳</div>
+  </section>
+
+  <!-- RIGHT: messages without date/time -->
+  <aside class="notes">
+
+    <div class="message-item">
+      <div class="bubble">Hey babe 💛 Have you eaten yet today? I hope you’re taking care of yourself 🥹</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">I’ve been thinking about you… hope your day is going nicely ❤️</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">Are you feeling okay? I just want you to stay calm and relaxed today 😌</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">Don’t forget to rest if you need to 🥰 I’m always thinking of you 💛</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">I hope you’re smiling a little today… sending you virtual hugs ❤️</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">Take it slow and don’t worry too much, okay? I’m always thinking of you ❤️</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">I’ll be here if you feel like talking or just sharing how your day is going 🥰</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">Sometimes I still can’t believe how someone like you made me feel this much.</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">I like you, but right now, I can’t handle the distance. It’s not that I don’t want you, it’s that I want you too much.</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">Every time you call me “babe,” my heart beats faster… and then breaks a little.</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">I think about you before I sleep. I wonder if you’re okay, if you’re tired, if you miss me too.</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">You made me feel seen, cared for, and loved in ways I didn’t expect. That’s something I’ll never forget.</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">It’s not that I gave up on you. I’m just giving us time — hoping that someday, when things are right, we’ll find each other again.</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">Even if we’re miles apart, a part of me still feels close to you — like the distance can’t erase what I feel.</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">Sometimes I still open our chats, reread your words, and smile like a fool. You don’t know how much they mean to me.</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">If the world was kinder, maybe we’d have our chance. But for now, I’ll keep you in my heart, quietly and softly.</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+    <div class="message-item">
+      <div class="bubble">I miss you — in ways words can’t fully say. Maybe that’s what love feels like when it’s not meant to stay yet. 💔</div>
+      <img class="avatar" src="avatar_me.jpg" alt="avatar">
+    </div>
+
+  </aside>
+</main>
+</body>
+</html>
